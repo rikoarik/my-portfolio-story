@@ -39,7 +39,7 @@ export default function ReliabilityIsland() {
         </motion.p>
 
         {/* Focus areas */}
-        <motion.div variants={itemVariants} className="grid grid-cols-2 gap-3 mb-8">
+        <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
           {RELIABILITY_FOCUS.map((focus, index) => (
             <motion.div
               key={focus}
@@ -58,7 +58,7 @@ export default function ReliabilityIsland() {
         {/* Priority highlight */}
         <motion.div
           variants={itemVariants}
-          className="p-5 rounded-xl border border-[#8DC9F4]/20 bg-gradient-to-r from-[#8DC9F4]/10 to-transparent"
+          className="p-4 sm:p-5 rounded-xl border border-[#8DC9F4]/20 bg-gradient-to-r from-[#8DC9F4]/10 to-transparent"
         >
           <div className="flex items-center gap-3 mb-3">
             <div className="w-2 h-2 rounded-full bg-[#8DC9F4] animate-pulse" />

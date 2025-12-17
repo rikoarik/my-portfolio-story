@@ -19,7 +19,7 @@ const itemVariants = {
 
 export default function FutureIsland() {
   return (
-    <section id="island-9" className="island !min-w-[120vw] relative">
+    <section id="island-9" className="island lg:!min-w-[120vw] relative">
       <motion.div
         className="relative z-10 w-full max-w-4xl mx-auto px-8"
         variants={containerVariants}
@@ -27,7 +27,7 @@ export default function FutureIsland() {
         whileInView="visible"
         viewport={{ once: false, margin: '-100px' }}
       >
-        <div className="grid md:grid-cols-2 gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
           {/* Left - Future focus */}
           <motion.div variants={itemVariants}>
             <p className="label text-[#8DC9F4]/70 mb-4">

@@ -3,6 +3,7 @@
 import { ReactNode } from 'react';
 import { useHorizontalScroll } from '@/hooks/useHorizontalScroll';
 import SidebarNav from './SidebarNav';
+import MobileNav from './MobileNav';
 import SpaceBackground from './decorations/SpaceBackground';
 
 interface HorizontalScrollProps {
@@ -16,6 +17,11 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
     return (
       <div className="w-full min-h-screen overflow-y-auto">
         <SpaceBackground scrollProgress={0} />
+        <MobileNav
+          activeIsland={activeIsland}
+          onIslandClick={scrollToIsland}
+          totalIslands={totalIslands}
+        />
         <div className="flex flex-col">
           {children}
         </div>

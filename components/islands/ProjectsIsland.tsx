@@ -18,7 +18,7 @@ const itemVariants = {
 
 export default function ProjectsIsland() {
   return (
-    <section id="island-4" className="island !min-w-[160vw] !max-w-[160vw] relative">
+    <section id="island-4" className="island lg:!min-w-[160vw] lg:!max-w-[160vw] relative">
       <motion.div
         className="w-full px-8 relative z-10"
         variants={containerVariants}
@@ -40,7 +40,7 @@ export default function ProjectsIsland() {
         </motion.div>
 
         {/* Projects - Horizontal scroll cards */}
-        <div className="flex gap-6 items-stretch">
+        <div className="flex flex-col lg:flex-row gap-4 lg:gap-6 items-stretch">
           {PROJECTS.map((project, index) => (
             <motion.div
               key={project.id}
@@ -53,8 +53,8 @@ export default function ProjectsIsland() {
                 ease: [0.4, 0, 0.2, 1] as const
               }}
               whileHover={{ y: -8, scale: 1.02 }}
-              className="flex-shrink-0 w-[340px]"
-              style={{ marginTop: index % 2 === 0 ? '0' : '30px' }}
+              className="flex-shrink-0 w-full lg:w-[340px]"
+              style={{ marginTop: index % 2 === 0 ? '0' : (typeof window !== 'undefined' && window.innerWidth >= 1024 ? '30px' : '0') }}
             >
               <div 
                 className="h-full rounded-2xl p-6 border transition-all duration-500"
@@ -107,7 +107,7 @@ export default function ProjectsIsland() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: false }}
             transition={{ delay: 0.5 }}
-            className="flex-shrink-0 w-[200px] flex items-center justify-center"
+            className="flex-shrink-0 w-full lg:w-[200px] flex items-center justify-center py-4 lg:py-0"
           >
             <div className="text-center">
               <p className="text-white/20 text-sm mb-2">+ More projects</p>

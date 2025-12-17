@@ -20,28 +20,28 @@ export default function ScalingIsland() {
   return (
     <section id="island-5" className="island relative">
       <motion.div
-        className="relative z-10 max-w-xl ml-auto mr-[5%]"
+        className="relative z-10 max-w-xl w-full lg:ml-auto lg:mr-[5%]"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: false, margin: '-100px' }}
       >
-        <motion.p variants={itemVariants} className="label text-[#8DC9F4]/70 mb-4 text-right">
+        <motion.p variants={itemVariants} className="label text-[#8DC9F4]/70 mb-4 text-left lg:text-right">
           {STORY.scaling.intro}
         </motion.p>
 
-        <motion.h2 variants={itemVariants} className="text-right text-white/95 mb-6">
+        <motion.h2 variants={itemVariants} className="text-left lg:text-right text-white/95 mb-6">
           Scaling Phase
         </motion.h2>
 
-        <motion.p variants={itemVariants} className="text-white/50 leading-relaxed mb-8 text-right">
+        <motion.p variants={itemVariants} className="text-white/50 leading-relaxed mb-8 text-left lg:text-right">
           {STORY.scaling.narrative}
         </motion.p>
 
         {/* Big number highlight */}
         <motion.div
           variants={itemVariants}
-          className="mb-8 text-right"
+          className="mb-8 text-left lg:text-right"
         >
           <span className="text-6xl font-bold text-[#8DC9F4]/80" style={{ fontFamily: 'var(--font-heading)' }}>
             15+
@@ -58,10 +58,11 @@ export default function ScalingIsland() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: false }}
               transition={{ delay: 0.3 + index * 0.1, duration: 0.5 }}
-              className="flex items-center justify-end gap-3"
+              className="flex items-center justify-start lg:justify-end gap-3"
             >
+              <div className="w-8 h-[2px] bg-gradient-to-r lg:bg-gradient-to-l from-[#8DC9F4]/60 to-transparent lg:hidden" />
               <span className="text-white/50 text-sm">{aspect}</span>
-              <div className="w-8 h-[2px] bg-gradient-to-l from-[#8DC9F4]/60 to-transparent" />
+              <div className="w-8 h-[2px] bg-gradient-to-l from-[#8DC9F4]/60 to-transparent hidden lg:block" />
             </motion.div>
           ))}
         </motion.div>
@@ -69,7 +70,7 @@ export default function ScalingIsland() {
         {/* Key insight */}
         <motion.div
           variants={itemVariants}
-          className="p-5 rounded-lg border border-[#264B3C]/40 bg-[#264B3C]/10 text-right"
+          className="p-4 sm:p-5 rounded-lg border border-[#264B3C]/40 bg-[#264B3C]/10 text-left lg:text-right"
         >
           <p className="text-white/60 text-sm leading-relaxed">
             Tanpa arsitektur yang rapi, kompleksitas akan tumbuh sangat cepat. 

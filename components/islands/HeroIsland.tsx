@@ -53,7 +53,7 @@ export default function HeroIsland() {
         {/* Role */}
         <motion.p
           variants={itemVariants}
-          className="text-2xl md:text-3xl text-[#fff58c]/80 font-normal mb-8"
+          className="text-xl sm:text-2xl lg:text-3xl text-[#fff58c]/80 font-normal mb-6 sm:mb-8"
           style={{ fontFamily: 'var(--font-heading)' }}
         >
           {HERO_DATA.role}
@@ -93,13 +93,13 @@ export default function HeroIsland() {
         </motion.div>
       </motion.div>
 
-      {/* Scroll hint */}
+      {/* Scroll hint - hidden on mobile */}
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         transition={{ delay: 1.5, duration: 0.6 }}
         viewport={{ once: false }}
-        className="absolute bottom-12 right-16 flex items-center gap-3 text-white/20"
+        className="absolute bottom-12 right-16 items-center gap-3 text-white/20 hidden lg:flex"
       >
         <span className="label">Scroll to explore</span>
         <motion.span

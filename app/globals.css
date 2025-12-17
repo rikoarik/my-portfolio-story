@@ -46,6 +46,19 @@ body {
   line-height: 1.6;
 }
 
+/* Mobile/Tablet: enable vertical scroll */
+@media (max-width: 1024px) {
+  html {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  
+  body {
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
+
 /* Serif headings - Compsych style */
 h1,
 h2,
@@ -113,12 +126,23 @@ p {
   box-sizing: border-box;
 }
 
-@media (max-width: 768px) {
+/* Tablet */
+@media (max-width: 1024px) {
   .island {
+    padding: 2rem 2rem 2rem 2rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .island {
+    width: 100%;
     min-width: 100%;
+    max-width: 100%;
     min-height: 100vh;
     height: auto;
-    padding: 2rem 1.5rem;
+    padding: 6rem 1.25rem 5rem;
+    align-items: flex-start;
   }
 }
 

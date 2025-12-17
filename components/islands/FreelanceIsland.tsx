@@ -62,7 +62,7 @@ export default function FreelanceIsland() {
         {/* Key insight */}
         <motion.div
           variants={itemVariants}
-          className="p-5 rounded-lg border border-[#92522D]/30 bg-[#92522D]/5"
+          className="p-4 sm:p-5 rounded-lg border border-[#92522D]/30 bg-[#92522D]/5"
         >
           <p className="text-white/60 text-sm leading-relaxed">
             Setiap bug, error, dan review buruk adalah tanggung jawab saya sendiri. 
