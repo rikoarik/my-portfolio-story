@@ -13,11 +13,11 @@ const containerVariants = {
 
 const itemVariants = {
   hidden: { opacity: 0, y: 50 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    transition: { 
-      duration: 0.7, 
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.7,
       ease: [0.4, 0, 0.2, 1]
     }
   }
@@ -27,8 +27,8 @@ export default function HeroIsland() {
   return (
     <section id="island-0" className="island relative">
       {/* Main content */}
-      <motion.div 
-        className="relative z-10 max-w-3xl ml-[8%] mr-auto"
+      <motion.div
+        className="relative z-10 max-w-2xl"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
@@ -37,15 +37,15 @@ export default function HeroIsland() {
         {/* Label */}
         <motion.p
           variants={itemVariants}
-          className="label text-emerald-500/70 mb-4"
+          className="label text-[#8DC9F4]/70 mb-6"
         >
           {STORY.hero.intro}
         </motion.p>
 
-        {/* Name - HUGE */}
-        <motion.h1 
+        {/* Name */}
+        <motion.h1
           variants={itemVariants}
-          className="text-white/95 mb-2"
+          className="text-white/95 mb-3"
         >
           {HERO_DATA.name}
         </motion.h1>
@@ -53,23 +53,43 @@ export default function HeroIsland() {
         {/* Role */}
         <motion.p
           variants={itemVariants}
-          className="text-2xl md:text-3xl text-emerald-500/80 font-bold uppercase tracking-tight mb-8"
+          className="text-2xl md:text-3xl text-[#fff58c]/80 font-normal mb-8"
+          style={{ fontFamily: 'var(--font-heading)' }}
         >
           {HERO_DATA.role}
         </motion.p>
 
+        {/* Tagline */}
+        <motion.blockquote
+          variants={itemVariants}
+          className="text-white/60 text-lg italic mb-6 border-l-2 border-[#8DC9F4]/30 pl-4"
+        >
+          {HERO_DATA.tagline}
+        </motion.blockquote>
+
         {/* Narrative */}
         <motion.p
           variants={itemVariants}
-          className="text-white/40 leading-relaxed mb-10 max-w-lg text-base"
+          className="text-white/50 leading-relaxed mb-12 max-w-lg text-base"
         >
           {STORY.hero.narrative}
         </motion.p>
 
+        {/* Key insight */}
+        <motion.div
+          variants={itemVariants}
+          className="p-4 rounded-lg border border-white/10 bg-white/5 mb-10 max-w-md"
+        >
+          <p className="text-white/60 text-sm leading-relaxed">
+            Mobile app terasa paling nyata karena hasil kerja langsung ada di tangan pengguna. 
+            Kesalahan kecil langsung terasa, tapi dampaknya juga langsung terlihat ketika aplikasi bekerja dengan baik.
+          </p>
+        </motion.div>
+
         {/* CTAs */}
         <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
-          <MagneticButton>Explore</MagneticButton>
-          <MagneticButton variant="secondary">CV</MagneticButton>
+          <MagneticButton>Explore Journey</MagneticButton>
+          <MagneticButton variant="secondary">Download CV</MagneticButton>
         </motion.div>
       </motion.div>
 
@@ -81,7 +101,7 @@ export default function HeroIsland() {
         viewport={{ once: false }}
         className="absolute bottom-12 right-16 flex items-center gap-3 text-white/20"
       >
-        <span className="label">Scroll</span>
+        <span className="label">Scroll to explore</span>
         <motion.span
           animate={{ x: [0, 8, 0] }}
           transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}

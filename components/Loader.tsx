@@ -7,54 +7,60 @@ interface LoaderProps {
   onComplete: () => void;
 }
 
-// Seeded random for consistent SSR/client rendering
-const seededRandom = (seed: number) => {
-  const x = Math.sin(seed * 9999) * 10000;
-  return x - Math.floor(x);
-};
-
-// Stars for galaxy background - using seeded random for hydration consistency
-const generateStars = (count: number) => {
-  return Array.from({ length: count }, (_, i) => ({
-    id: i,
-    x: seededRandom(i * 1.1) * 100,
-    y: seededRandom(i * 2.2) * 100,
-    size: seededRandom(i * 3.3) * 2 + 0.5,
-    opacity: seededRandom(i * 4.4) * 0.8 + 0.2,
-    delay: seededRandom(i * 5.5) * 2,
-  }));
-};
-
-const STARS = generateStars(200);
-
-// Galaxy spiral arms
-const SPIRAL_ARMS = [0, 72, 144, 216, 288]; // 5 arms
+const CHAPTERS = [
+  'Awal Ketertarikan',
+  'Fase Eksperimen',
+  'Freelance',
+  'Produksi Nyata',
+  'Project & Dampak',
+];
 
 export default function Loader({ onComplete }: LoaderProps) {
   const [isVisible, setIsVisible] = useState(true);
-  const [phase, setPhase] = useState<'galaxy' | 'zoom' | 'solar'>('galaxy');
+  const [progress, setProgress] = useState(0);
+  const [currentChapter, setCurrentChapter] = useState(0);
+  const [phase, setPhase] = useState<'intro' | 'chapters' | 'ready'>('intro');
 
   useEffect(() => {
-    // Phase 1: Show galaxy (0-1.5s)
-    const galaxyTimer = setTimeout(() => {
-      setPhase('zoom');
-    }, 1500);
+    // Phase 1: Intro (0-1s)
+    const introTimer = setTimeout(() => {
+      setPhase('chapters');
+    }, 1000);
 
-    // Phase 2: Zoom in (1.5-3s)
-    const zoomTimer = setTimeout(() => {
-      setPhase('solar');
+    // Progress animation
+    const interval = setInterval(() => {
+      setProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          return 100;
+        }
+        return prev + 1.5;
+      });
+    }, 30);
+
+    // Chapter cycling
+    const chapterInterval = setInterval(() => {
+      setCurrentChapter(prev => (prev + 1) % CHAPTERS.length);
+    }, 400);
+
+    // Phase 2: Ready (2.5s)
+    const readyTimer = setTimeout(() => {
+      setPhase('ready');
+      clearInterval(chapterInterval);
     }, 2500);
 
-    // Phase 3: Complete (3.5s)
+    // Complete (3.2s)
     const completeTimer = setTimeout(() => {
       setIsVisible(false);
       setTimeout(onComplete, 600);
-    }, 3500);
+    }, 3200);
 
     return () => {
-      clearTimeout(galaxyTimer);
-      clearTimeout(zoomTimer);
+      clearTimeout(introTimer);
+      clearTimeout(readyTimer);
       clearTimeout(completeTimer);
+      clearInterval(interval);
+      clearInterval(chapterInterval);
     };
   }, [onComplete]);
 
@@ -64,277 +70,210 @@ export default function Loader({ onComplete }: LoaderProps) {
         <motion.div
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[100] bg-[#020208] flex items-center justify-center overflow-hidden"
+          transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
+          className="fixed inset-0 z-[100] bg-[#070F36] flex flex-col items-center justify-center overflow-hidden"
         >
-          {/* Stars background */}
+          {/* Background decorations */}
           <div className="absolute inset-0">
-            {STARS.map((star) => (
-              <motion.div
-                key={star.id}
-                className="absolute rounded-full bg-white"
-                style={{
-                  left: `${star.x}%`,
-                  top: `${star.y}%`,
-                  width: star.size,
-                  height: star.size,
-                }}
-                initial={{ opacity: 0 }}
-                animate={{ 
-                  opacity: [star.opacity * 0.3, star.opacity, star.opacity * 0.3],
-                }}
-                transition={{
-                  duration: 2 + star.delay,
-                  repeat: Infinity,
-                  delay: star.delay,
-                }}
-              />
-            ))}
+            {/* Gradient orbs */}
+            <motion.div
+              className="absolute w-[600px] h-[600px] rounded-full"
+              style={{
+                top: '10%',
+                left: '10%',
+                background: 'radial-gradient(circle, rgba(141, 201, 244, 0.08) 0%, transparent 70%)',
+                filter: 'blur(80px)',
+              }}
+              animate={{
+                scale: [1, 1.2, 1],
+                x: [0, 30, 0],
+                y: [0, -20, 0],
+              }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            <motion.div
+              className="absolute w-[500px] h-[500px] rounded-full"
+              style={{
+                bottom: '10%',
+                right: '10%',
+                background: 'radial-gradient(circle, rgba(255, 245, 140, 0.05) 0%, transparent 70%)',
+                filter: 'blur(60px)',
+              }}
+              animate={{
+                scale: [1.2, 1, 1.2],
+                x: [0, -20, 0],
+                y: [0, 30, 0],
+              }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            />
+            
+            {/* Grid lines */}
+            <div className="absolute inset-0 opacity-[0.03]">
+              <div className="absolute inset-0" style={{
+                backgroundImage: `
+                  linear-gradient(rgba(141, 201, 244, 0.5) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(141, 201, 244, 0.5) 1px, transparent 1px)
+                `,
+                backgroundSize: '60px 60px',
+              }} />
+            </div>
           </div>
 
-          {/* Galaxy container with zoom animation */}
-          <motion.div
-            className="relative"
-            animate={{
-              scale: phase === 'galaxy' ? 1 : phase === 'zoom' ? 8 : 15,
-              opacity: phase === 'solar' ? 0 : 1,
-            }}
-            transition={{ duration: 1.5, ease: [0.4, 0, 0.2, 1] }}
-          >
-            {/* Milky Way Galaxy */}
-            <div className="relative w-[500px] h-[500px]">
-              {/* Galaxy core glow */}
-              <motion.div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                style={{
-                  width: 60,
-                  height: 60,
-                  background: 'radial-gradient(circle, #fff8e0 0%, #ffd700 30%, #ff8c00 60%, transparent 100%)',
-                  boxShadow: '0 0 80px 40px rgba(255, 200, 100, 0.4), 0 0 150px 80px rgba(255, 150, 50, 0.2)',
-                }}
-                animate={{
-                  boxShadow: [
-                    '0 0 80px 40px rgba(255, 200, 100, 0.4), 0 0 150px 80px rgba(255, 150, 50, 0.2)',
-                    '0 0 100px 50px rgba(255, 200, 100, 0.5), 0 0 180px 100px rgba(255, 150, 50, 0.3)',
-                    '0 0 80px 40px rgba(255, 200, 100, 0.4), 0 0 150px 80px rgba(255, 150, 50, 0.2)',
-                  ],
-                }}
-                transition={{ duration: 3, repeat: Infinity }}
-              />
+          {/* Main content */}
+          <div className="relative z-10 flex flex-col items-center">
+            {/* Chapter number */}
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="mb-6"
+            >
+              <span className="text-[#8DC9F4]/40 text-xs font-mono tracking-[0.3em]">
+                {phase === 'ready' ? '010 CHAPTERS' : `00${currentChapter + 1}`}
+              </span>
+            </motion.div>
 
-              {/* Spiral arms */}
-              {SPIRAL_ARMS.map((rotation, armIndex) => (
-                <motion.div
-                  key={armIndex}
-                  className="absolute left-1/2 top-1/2 origin-center"
-                  style={{
-                    width: 400,
-                    height: 400,
-                    marginLeft: -200,
-                    marginTop: -200,
-                  }}
-                  initial={{ rotate: rotation }}
-                  animate={{ rotate: rotation + 360 }}
-                  transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-                >
-                  {/* Spiral arm particles */}
-                  {Array.from({ length: 30 }).map((_, i) => {
-                    const distance = 40 + i * 5;
-                    const angle = i * 15;
-                    const size = Math.max(1, 4 - i * 0.1);
-                    const x = Math.cos((angle * Math.PI) / 180) * distance;
-                    const y = Math.sin((angle * Math.PI) / 180) * distance;
-                    
-                    return (
-                      <motion.div
-                        key={i}
-                        className="absolute rounded-full"
-                        style={{
-                          left: '50%',
-                          top: '50%',
-                          width: size,
-                          height: size,
-                          marginLeft: x - size / 2,
-                          marginTop: y - size / 2,
-                          background: i < 10 
-                            ? 'rgba(255, 220, 150, 0.8)' 
-                            : i < 20 
-                            ? 'rgba(200, 180, 255, 0.6)' 
-                            : 'rgba(150, 200, 255, 0.4)',
-                          boxShadow: i < 5 ? '0 0 4px rgba(255, 200, 100, 0.5)' : 'none',
-                        }}
-                        animate={{
-                          opacity: [0.4, 0.8, 0.4],
-                        }}
-                        transition={{
-                          duration: 2 + Math.random(),
-                          repeat: Infinity,
-                          delay: Math.random() * 2,
-                        }}
-                      />
-                    );
-                  })}
-                </motion.div>
-              ))}
-
-              {/* Nebula clouds */}
-              <motion.div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                style={{
-                  width: 300,
-                  height: 200,
-                  background: 'radial-gradient(ellipse, rgba(138, 43, 226, 0.15) 0%, transparent 70%)',
-                  filter: 'blur(20px)',
-                }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 120, repeat: Infinity, ease: 'linear' }}
-              />
-              <motion.div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-                style={{
-                  width: 250,
-                  height: 180,
-                  background: 'radial-gradient(ellipse, rgba(65, 105, 225, 0.1) 0%, transparent 70%)',
-                  filter: 'blur(15px)',
-                }}
-                animate={{ rotate: -360 }}
-                transition={{ duration: 90, repeat: Infinity, ease: 'linear' }}
-              />
+            {/* Brand name with split animation */}
+            <div className="relative overflow-hidden mb-4">
+              <motion.h1
+                initial={{ y: 120 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+                className="text-6xl md:text-8xl text-white/95 tracking-tight"
+                style={{ fontFamily: 'var(--font-heading)' }}
+              >
+                Riko Arik
+              </motion.h1>
             </div>
-          </motion.div>
 
-          {/* Solar System (appears during zoom) */}
-          <motion.div
-            className="absolute"
-            initial={{ opacity: 0, scale: 0.5 }}
-            animate={{
-              opacity: phase === 'solar' ? 1 : 0,
-              scale: phase === 'solar' ? 1 : 0.5,
-            }}
-            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-          >
-            <SolarSystemPreview />
-          </motion.div>
+            {/* Role with typewriter effect */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+              className="mb-8"
+            >
+              <span className="text-[#fff58c]/70 text-sm md:text-base tracking-[0.2em] uppercase">
+                Mobile Developer
+              </span>
+            </motion.div>
 
-          {/* Loading text */}
+            {/* Chapter preview */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: phase === 'chapters' ? 1 : 0, y: phase === 'chapters' ? 0 : 20 }}
+              transition={{ duration: 0.4 }}
+              className="h-6 mb-8"
+            >
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={currentChapter}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.2 }}
+                  className="text-white/40 text-sm"
+                >
+                  {CHAPTERS[currentChapter]}
+                </motion.p>
+              </AnimatePresence>
+            </motion.div>
+
+            {/* Progress bar */}
+            <motion.div
+              initial={{ opacity: 0, scaleX: 0 }}
+              animate={{ opacity: 1, scaleX: 1 }}
+              transition={{ duration: 0.6, delay: 0.5 }}
+              className="w-64 md:w-80"
+            >
+              <div className="h-[1px] bg-white/10 rounded-full overflow-hidden">
+                <motion.div
+                  className="h-full rounded-full"
+                  style={{
+                    background: 'linear-gradient(90deg, #8DC9F4 0%, #fff58c 100%)',
+                    width: `${progress}%`,
+                  }}
+                  transition={{ duration: 0.1 }}
+                />
+              </div>
+              
+              {/* Progress indicators */}
+              <div className="flex justify-between mt-3">
+                <span className="text-white/20 text-[10px] font-mono">
+                  {phase === 'ready' ? 'READY' : 'LOADING'}
+                </span>
+                <span className="text-white/30 text-[10px] font-mono">
+                  {Math.round(progress)}%
+                </span>
+              </div>
+            </motion.div>
+
+            {/* Ready message */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: phase === 'ready' ? 1 : 0 }}
+              transition={{ duration: 0.4 }}
+              className="mt-8"
+            >
+              <motion.p
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+                className="text-[#8DC9F4]/60 text-xs tracking-[0.2em] uppercase"
+              >
+                Scroll to explore
+              </motion.p>
+            </motion.div>
+          </div>
+
+          {/* Corner decorations */}
+          <div className="absolute top-8 left-8">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="w-8 h-8 border-l border-t border-white/10"
+            />
+          </div>
+          <div className="absolute top-8 right-8">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="w-8 h-8 border-r border-t border-white/10"
+            />
+          </div>
+          <div className="absolute bottom-8 left-8">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+              className="w-8 h-8 border-l border-b border-white/10"
+            />
+          </div>
+          <div className="absolute bottom-8 right-8">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="w-8 h-8 border-r border-b border-white/10"
+            />
+          </div>
+
+          {/* Bottom info */}
           <motion.div
-            className="absolute bottom-16 flex flex-col items-center gap-2"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.3 }}
+            transition={{ delay: 1 }}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-6 text-[10px] text-white/20"
           >
-            <motion.p
-              className="text-white/50 text-xs font-light tracking-[0.3em] uppercase"
-            >
-              {phase === 'galaxy' && 'Exploring the Milky Way'}
-              {phase === 'zoom' && 'Approaching Solar System'}
-              {phase === 'solar' && 'Welcome Home'}
-            </motion.p>
-            <motion.div className="flex gap-1">
-              {[0, 1, 2].map((i) => (
-                <motion.div
-                  key={i}
-                  className="w-1.5 h-1.5 rounded-full bg-white/30"
-                  animate={{ opacity: [0.3, 1, 0.3] }}
-                  transition={{ duration: 1, repeat: Infinity, delay: i * 0.2 }}
-                />
-              ))}
-            </motion.div>
+            <span>2024</span>
+            <span className="w-1 h-1 rounded-full bg-white/20" />
+            <span>PORTFOLIO</span>
+            <span className="w-1 h-1 rounded-full bg-white/20" />
+            <span>INDONESIA</span>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
-  );
-}
-
-// Mini solar system preview for transition
-function SolarSystemPreview() {
-  const PLANETS = [
-    { name: 'Mercury', color: '#a0a0a0', size: 6, orbit: 35, duration: 2 },
-    { name: 'Venus', color: '#e6c87a', size: 8, orbit: 55, duration: 3 },
-    { name: 'Earth', color: '#4a90a4', size: 10, orbit: 80, duration: 4 },
-    { name: 'Mars', color: '#c1440e', size: 8, orbit: 105, duration: 5 },
-    { name: 'Jupiter', color: '#d4a574', size: 18, orbit: 140, duration: 7 },
-    { name: 'Saturn', color: '#f4d59e', size: 16, orbit: 175, duration: 9, hasRing: true },
-  ];
-
-  return (
-    <div className="relative w-[400px] h-[400px]">
-      {/* Sun */}
-      <motion.div
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full"
-        style={{
-          width: 28,
-          height: 28,
-          background: 'radial-gradient(circle, #fff8e0, #ffd700, #ff8c00)',
-          boxShadow: '0 0 40px #ffd700, 0 0 80px #ff8c0080',
-        }}
-        animate={{
-          boxShadow: [
-            '0 0 40px #ffd700, 0 0 80px #ff8c0080',
-            '0 0 50px #ffd700, 0 0 100px #ff8c0090',
-            '0 0 40px #ffd700, 0 0 80px #ff8c0080',
-          ],
-        }}
-        transition={{ duration: 2, repeat: Infinity }}
-      />
-
-      {/* Planets */}
-      {PLANETS.map((planet, index) => (
-        <motion.div
-          key={planet.name}
-          className="absolute left-1/2 top-1/2"
-          style={{
-            width: planet.orbit * 2,
-            height: planet.orbit * 2,
-            marginLeft: -planet.orbit,
-            marginTop: -planet.orbit,
-          }}
-          initial={{ rotate: index * 60 }}
-          animate={{ rotate: index * 60 + 360 }}
-          transition={{
-            duration: planet.duration,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        >
-          {/* Orbit line */}
-          <div className="absolute inset-0 rounded-full border border-white/5" />
-          
-          {/* Planet */}
-          <motion.div
-            className="absolute rounded-full"
-            style={{
-              width: planet.size,
-              height: planet.size,
-              background: `radial-gradient(circle at 30% 30%, ${planet.color}, ${planet.color}80)`,
-              boxShadow: `0 0 ${planet.size}px ${planet.color}40`,
-              top: 0,
-              left: '50%',
-              marginLeft: -planet.size / 2,
-              marginTop: -planet.size / 2,
-            }}
-            animate={{ rotate: -360 }}
-            transition={{
-              duration: planet.duration,
-              repeat: Infinity,
-              ease: 'linear',
-            }}
-          >
-            {/* Saturn ring */}
-            {planet.hasRing && (
-              <div
-                className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 border border-yellow-200/40 rounded-full"
-                style={{
-                  width: planet.size * 1.8,
-                  height: planet.size * 0.5,
-                  transform: 'translate(-50%, -50%) rotateX(70deg)',
-                }}
-              />
-            )}
-          </motion.div>
-        </motion.div>
-      ))}
-    </div>
   );
 }

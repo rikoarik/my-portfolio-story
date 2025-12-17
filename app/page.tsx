@@ -6,12 +6,15 @@ import Loader from '@/components/Loader';
 
 const HorizontalScroll = dynamic(() => import('@/components/HorizontalScroll'), { ssr: false });
 const HeroIsland = dynamic(() => import('@/components/islands/HeroIsland'));
-const SkillsIsland = dynamic(() => import('@/components/islands/SkillsIsland'));
+const LearningIsland = dynamic(() => import('@/components/islands/LearningIsland'));
+const FreelanceIsland = dynamic(() => import('@/components/islands/FreelanceIsland'));
+const ProductionIsland = dynamic(() => import('@/components/islands/ProductionIsland'));
 const ProjectsIsland = dynamic(() => import('@/components/islands/ProjectsIsland'));
-const TimelineIsland = dynamic(() => import('@/components/islands/TimelineIsland'));
-const TestimonialsIsland = dynamic(() => import('@/components/islands/TestimonialsIsland'));
-const ContactIsland = dynamic(() => import('@/components/islands/ContactIsland'));
-const SecretIsland = dynamic(() => import('@/components/islands/SecretIsland'));
+const ScalingIsland = dynamic(() => import('@/components/islands/ScalingIsland'));
+const ArchitectureIsland = dynamic(() => import('@/components/islands/ArchitectureIsland'));
+const ReliabilityIsland = dynamic(() => import('@/components/islands/ReliabilityIsland'));
+const WorkingStyleIsland = dynamic(() => import('@/components/islands/WorkingStyleIsland'));
+const FutureIsland = dynamic(() => import('@/components/islands/FutureIsland'));
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
@@ -19,16 +22,19 @@ export default function Home() {
   return (
     <main className="relative">
       {isLoading && <Loader onComplete={() => setIsLoading(false)} />}
-      
+
       {!isLoading && (
         <HorizontalScroll>
           <HeroIsland />
-          <SkillsIsland />
+          <LearningIsland />
+          <FreelanceIsland />
+          <ProductionIsland />
           <ProjectsIsland />
-          <TimelineIsland />
-          <TestimonialsIsland />
-          <ContactIsland />
-          <SecretIsland />
+          <ScalingIsland />
+          <ArchitectureIsland />
+          <ReliabilityIsland />
+          <WorkingStyleIsland />
+          <FutureIsland />
         </HorizontalScroll>
       )}
     </main>

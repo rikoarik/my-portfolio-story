@@ -42,9 +42,9 @@ export default function MagneticButton({
   };
 
   const variants = {
-    primary: 'bg-emerald-500 text-black font-medium hover:bg-emerald-400',
-    secondary: 'glass border border-white/10 text-white/70 hover:border-emerald-500/30 hover:text-white/90',
-    ghost: 'text-white/60 hover:text-emerald-400',
+    primary: 'bg-[#8DC9F4] text-[#070F36] font-medium hover:bg-[#a8d6f7]',
+    secondary: 'border border-white/10 bg-white/5 text-white/70 hover:border-[#8DC9F4]/30 hover:text-white/90',
+    ghost: 'text-white/60 hover:text-[#8DC9F4]',
   };
 
   return (

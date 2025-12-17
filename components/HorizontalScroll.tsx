@@ -2,8 +2,8 @@
 
 import { ReactNode } from 'react';
 import { useHorizontalScroll } from '@/hooks/useHorizontalScroll';
-import TimelineNav from './TimelineNav';
-import SolarSystem from './decorations/SolarSystem';
+import SidebarNav from './SidebarNav';
+import SpaceBackground from './decorations/SpaceBackground';
 
 interface HorizontalScrollProps {
   children: ReactNode;
@@ -15,7 +15,7 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
   if (isMobile) {
     return (
       <div className="w-full min-h-screen overflow-y-auto">
-        <SolarSystem scrollProgress={0} activeIsland={0} />
+        <SpaceBackground scrollProgress={0} />
         <div className="flex flex-col">
           {children}
         </div>
@@ -26,25 +26,24 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
   return (
     <div
       ref={containerRef}
-      className={`w-screen h-screen overflow-x-auto bg-[#080808] ${isDragging ? 'cursor-rocket-grabbing' : 'cursor-rocket'}`}
+      className={`w-screen h-screen overflow-x-auto bg-[#070F36] ${isDragging ? 'cursor-grabbing' : 'cursor-default'}`}
       style={{
         scrollbarWidth: 'none',
         msOverflowStyle: 'none',
-        background: '#080808',
+        background: '#070F36',
       }}
     >
-      <SolarSystem scrollProgress={scrollProgress} activeIsland={activeIsland} />
+      <SpaceBackground scrollProgress={scrollProgress} />
+
+      <SidebarNav
+        activeIsland={activeIsland}
+        onIslandClick={scrollToIsland}
+        totalIslands={totalIslands}
+      />
 
       <div className="flex h-full w-max relative z-10">
         {children}
       </div>
-
-      <TimelineNav
-        activeIsland={activeIsland}
-        onIslandClick={scrollToIsland}
-        totalIslands={totalIslands}
-        scrollProgress={scrollProgress}
-      />
     </div>
   );
 }

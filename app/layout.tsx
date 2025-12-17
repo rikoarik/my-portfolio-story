@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import { Syne, Outfit, Fira_Code } from "next/font/google";
+import { Playfair_Display, Inter, Fira_Code } from "next/font/google";
 import "./globals.css";
 
-const syne = Syne({
+const playfair = Playfair_Display({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700"],
 });
 
-const outfit = Outfit({
+const inter = Inter({
   variable: "--font-body",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
@@ -39,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${syne.variable} ${outfit.variable} ${firaCode.variable} antialiased`}
+        className={`${playfair.variable} ${inter.variable} ${firaCode.variable} antialiased`}
       >
         {children}
       </body>

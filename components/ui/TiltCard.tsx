@@ -9,7 +9,7 @@ interface TiltCardProps {
   glareColor?: string;
 }
 
-export default function TiltCard({ children, className = '', glareColor = 'rgba(16, 185, 129, 0.06)' }: TiltCardProps) {
+export default function TiltCard({ children, className = '', glareColor = 'rgba(141, 201, 244, 0.06)' }: TiltCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   

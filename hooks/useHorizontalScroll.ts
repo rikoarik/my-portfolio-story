@@ -11,7 +11,7 @@ export function useHorizontalScroll() {
   const [isMobile, setIsMobile] = useState(false);
   const isScrolling = useRef(false);
   const isLooping = useRef(false);
-  const totalIslands = 7;
+  const totalIslands = 10;
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
@@ -76,7 +76,7 @@ export function useHorizontalScroll() {
     setTimeout(() => {
       isScrolling.current = false;
     }, smooth ? 1000 : 50);
-  }, []);
+  }, [totalIslands]);
 
   // Handle scroll events - detect active island and update progress in sync
   useEffect(() => {
@@ -184,6 +184,10 @@ export function useHorizontalScroll() {
     let dragDistance = 0;
 
     const handleMouseDown = (e: MouseEvent) => {
+      // Don't start drag if clicking on nav
+      const target = e.target as HTMLElement;
+      if (target.closest('nav')) return;
+
       isDown = true;
       setIsDragging(true);
       startX = e.pageX;
