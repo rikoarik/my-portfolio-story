@@ -19,7 +19,7 @@ export default function IslandGround({
       initial={{ opacity: 0, y: 100 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }}
     >
       <svg viewBox="0 0 800 200" className="w-full h-auto" preserveAspectRatio="none">
         <defs>

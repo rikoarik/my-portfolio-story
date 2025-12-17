@@ -23,7 +23,7 @@ export default function OrbitIndicator({ activeIsland, onIslandClick, totalIslan
     <motion.nav
       initial={{ opacity: 0, x: 30 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ delay: 2, duration: 1, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ delay: 2, duration: 1, ease: [0.16, 1, 0.3, 1] as const }}
       className="fixed right-8 top-1/2 -translate-y-1/2 z-50"
     >
       {/* Timeline container */}
@@ -40,7 +40,7 @@ export default function OrbitIndicator({ activeIsland, onIslandClick, totalIslan
           animate={{ 
             height: `${(activeIsland / (totalIslands - 1)) * 100}%`,
           }}
-          transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
+          transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] as const }}
         />
 
         {ISLANDS.slice(0, totalIslands).map((island, index) => {

@@ -18,7 +18,7 @@ export default function GlassCard({ children, className = '', delay = 0 }: Glass
       transition={{ 
         duration: 0.6, 
         delay,
-        ease: [0.16, 1, 0.3, 1] 
+        ease: [0.16, 1, 0.3, 1] as const 
       }}
       className={`
         glass rounded-2xl p-6
