@@ -266,7 +266,7 @@ export default function Loader({ onComplete }: LoaderProps) {
             transition={{ delay: 1 }}
             className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-6 text-[10px] text-white/20"
           >
-            <span>2024</span>
+            <span>2025</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
             <span>PORTFOLIO</span>
             <span className="w-1 h-1 rounded-full bg-white/20" />
