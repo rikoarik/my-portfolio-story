@@ -24,18 +24,18 @@ export const HERO_DATA = {
 };
 
 export const SKILLS = [
-  { name: 'Kotlin', level: 95, color: '#8DC9F4' },
-  { name: 'Jetpack Compose', level: 90, color: '#8DC9F4' },
-  { name: 'React Native', level: 88, color: '#8DC9F4' },
-  { name: 'Flutter', level: 85, color: '#8DC9F4' },
-  { name: 'Clean Architecture', level: 95, color: '#8DC9F4' },
-  { name: 'MVVM', level: 92, color: '#8DC9F4' },
-  { name: 'BLoC Pattern', level: 88, color: '#8DC9F4' },
-  { name: 'NFC & Bluetooth', level: 85, color: '#8DC9F4' },
-  { name: 'Android TV', level: 80, color: '#8DC9F4' },
-  { name: 'Room & SQLite', level: 90, color: '#8DC9F4' },
-  { name: 'Retrofit & API', level: 92, color: '#8DC9F4' },
-  { name: 'CI/CD', level: 85, color: '#8DC9F4' },
+  { name: 'Kotlin', level: 95, color: '#1f7d53' },
+  { name: 'Jetpack Compose', level: 90, color: '#1f7d53' },
+  { name: 'React Native', level: 88, color: '#1f7d53' },
+  { name: 'Flutter', level: 85, color: '#1f7d53' },
+  { name: 'Clean Architecture', level: 95, color: '#1f7d53' },
+  { name: 'MVVM', level: 92, color: '#1f7d53' },
+  { name: 'BLoC Pattern', level: 88, color: '#1f7d53' },
+  { name: 'NFC & Bluetooth', level: 85, color: '#1f7d53' },
+  { name: 'Android TV', level: 80, color: '#1f7d53' },
+  { name: 'Room & SQLite', level: 90, color: '#1f7d53' },
+  { name: 'Retrofit & API', level: 92, color: '#1f7d53' },
+  { name: 'CI/CD', level: 85, color: '#1f7d53' },
 ];
 
 export const PROJECTS = [
@@ -49,7 +49,7 @@ export const PROJECTS = [
       users: '10K+',
       transactions: 'Daily',
     },
-    color: '#8DC9F4',
+    color: '#1f7d53',
   },
   {
     id: 2,
@@ -61,7 +61,7 @@ export const PROJECTS = [
       companies: 'Multi',
       features: 'Payment, Marketplace, Donasi',
     },
-    color: '#fff58c',
+    color: '#255f38',
   },
   {
     id: 3,
@@ -73,7 +73,7 @@ export const PROJECTS = [
       platform: 'Android TV',
       features: 'Custom Launcher',
     },
-    color: '#92522D',
+    color: '#27391c',
   },
   {
     id: 4,
@@ -85,7 +85,7 @@ export const PROJECTS = [
       client: 'KKP',
       mode: 'Offline-first',
     },
-    color: '#264B3C',
+    color: '#18230f',
   },
 ];
 

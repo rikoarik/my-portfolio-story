@@ -22,8 +22,6 @@ export default function GlassCard({ children, className = '', delay = 0 }: Glass
       }}
       className={`
         glass rounded-2xl p-6
-        shadow-xl shadow-black/5
-        border border-glass-border
         ${className}
       `}
     >

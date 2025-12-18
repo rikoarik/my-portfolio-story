@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Inter, Fira_Code } from "next/font/google";
+import { Tenor_Sans, Inter, Caveat } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/contexts/ThemeContext";
+import ThemeSwitcher from "@/components/ui/ThemeSwitcher";
 
-const playfair = Playfair_Display({
+const tenorSans = Tenor_Sans({
   variable: "--font-heading",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400",
 });
 
 const inter = Inter({
@@ -14,10 +16,10 @@ const inter = Inter({
   weight: ["300", "400", "500", "600"],
 });
 
-const firaCode = Fira_Code({
-  variable: "--font-mono",
+const caveat = Caveat({
+  variable: "--font-accent",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -39,9 +41,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${playfair.variable} ${inter.variable} ${firaCode.variable} antialiased`}
+        className={`${tenorSans.variable} ${inter.variable} ${caveat.variable} antialiased`}
       >
+        <ThemeProvider>
         {children}
+          <ThemeSwitcher />
+        </ThemeProvider>
       </body>
     </html>
   );

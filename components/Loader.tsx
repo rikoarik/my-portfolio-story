@@ -71,7 +71,8 @@ export default function Loader({ onComplete }: LoaderProps) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] as const }}
-          className="fixed inset-0 z-[100] bg-[#070F36] flex flex-col items-center justify-center overflow-hidden"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden"
+          style={{ backgroundColor: 'var(--background)' }}
         >
           {/* Background decorations */}
           <div className="absolute inset-0">
@@ -81,7 +82,7 @@ export default function Loader({ onComplete }: LoaderProps) {
               style={{
                 top: '10%',
                 left: '10%',
-                background: 'radial-gradient(circle, rgba(141, 201, 244, 0.08) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(31, 125, 83, 0.08) 0%, transparent 70%)',
                 filter: 'blur(80px)',
               }}
               animate={{
@@ -96,7 +97,7 @@ export default function Loader({ onComplete }: LoaderProps) {
               style={{
                 bottom: '10%',
                 right: '10%',
-                background: 'radial-gradient(circle, rgba(255, 245, 140, 0.05) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(37, 95, 56, 0.05) 0%, transparent 70%)',
                 filter: 'blur(60px)',
               }}
               animate={{
@@ -111,8 +112,8 @@ export default function Loader({ onComplete }: LoaderProps) {
             <div className="absolute inset-0 opacity-[0.03]">
               <div className="absolute inset-0" style={{
                 backgroundImage: `
-                  linear-gradient(rgba(141, 201, 244, 0.5) 1px, transparent 1px),
-                  linear-gradient(90deg, rgba(141, 201, 244, 0.5) 1px, transparent 1px)
+                  linear-gradient(rgba(31, 125, 83, 0.5) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(31, 125, 83, 0.5) 1px, transparent 1px)
                 `,
                 backgroundSize: '60px 60px',
               }} />
@@ -128,7 +129,7 @@ export default function Loader({ onComplete }: LoaderProps) {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mb-6"
             >
-              <span className="text-[#8DC9F4]/40 text-xs font-mono tracking-[0.3em]">
+              <span className="text-xs font-mono tracking-[0.3em]" style={{ color: 'var(--accent)' }}>
                 {phase === 'ready' ? '010 CHAPTERS' : `00${currentChapter + 1}`}
               </span>
             </motion.div>
@@ -153,7 +154,7 @@ export default function Loader({ onComplete }: LoaderProps) {
               transition={{ duration: 0.6, delay: 0.8 }}
               className="mb-8"
             >
-              <span className="text-[#fff58c]/70 text-sm md:text-base tracking-[0.2em] uppercase">
+              <span className="text-sm md:text-base tracking-[0.2em] uppercase" style={{ color: 'var(--accent-secondary)', opacity: 0.7 }}>
                 Mobile Developer
               </span>
             </motion.div>
@@ -190,7 +191,7 @@ export default function Loader({ onComplete }: LoaderProps) {
                 <motion.div
                   className="h-full rounded-full"
                   style={{
-                    background: 'linear-gradient(90deg, #8DC9F4 0%, #fff58c 100%)',
+                    background: 'linear-gradient(90deg, var(--accent) 0%, var(--accent-secondary) 100%)',
                     width: `${progress}%`,
                   }}
                   transition={{ duration: 0.1 }}
@@ -218,7 +219,8 @@ export default function Loader({ onComplete }: LoaderProps) {
               <motion.p
                 animate={{ opacity: [0.5, 1, 0.5] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
-                className="text-[#8DC9F4]/60 text-xs tracking-[0.2em] uppercase"
+                className="text-xs tracking-[0.2em] uppercase"
+                style={{ color: 'var(--accent)' }}
               >
                 Scroll to explore
               </motion.p>

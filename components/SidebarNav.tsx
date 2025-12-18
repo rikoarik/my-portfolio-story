@@ -1,11 +1,29 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 
 interface SidebarNavProps {
   activeIsland: number;
   onIslandClick: (index: number) => void;
   totalIslands?: number;
+}
+
+// Helper to convert CSS variable to rgba
+function getBackgroundRgba(opacity: number): string {
+  if (typeof window === 'undefined') return `rgba(24, 35, 15, ${opacity})`;
+  const root = getComputedStyle(document.documentElement);
+  const bgColor = root.getPropertyValue('--background').trim();
+  
+  if (bgColor.startsWith('#')) {
+    const hex = bgColor.replace('#', '');
+    const r = parseInt(hex.substring(0, 2), 16);
+    const g = parseInt(hex.substring(2, 4), 16);
+    const b = parseInt(hex.substring(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${opacity})`;
+  }
+  
+  return `rgba(24, 35, 15, ${opacity})`; // fallback
 }
 
 const CHAPTERS = [
@@ -23,6 +41,20 @@ const CHAPTERS = [
 
 export default function SidebarNav({ activeIsland, onIslandClick, totalIslands = 10 }: SidebarNavProps) {
   const chapters = CHAPTERS.slice(0, totalIslands);
+  const [bgGradient, setBgGradient] = useState('');
+
+  useEffect(() => {
+    const updateGradient = () => {
+      const color1 = getBackgroundRgba(0.98);
+      const color2 = getBackgroundRgba(0.9);
+      setBgGradient(`linear-gradient(to right, ${color1} 0%, ${color2} 80%, transparent 100%)`);
+    };
+
+    updateGradient();
+    // Update on theme change
+    const interval = setInterval(updateGradient, 100);
+    return () => clearInterval(interval);
+  }, []);
 
   const handleClick = (index: number) => {
     console.log('Clicking chapter:', index);
@@ -40,8 +72,8 @@ export default function SidebarNav({ activeIsland, onIslandClick, totalIslands =
       <div 
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'linear-gradient(to right, rgba(7, 15, 54, 0.98) 0%, rgba(7, 15, 54, 0.9) 80%, transparent 100%)',
-        }}
+          background: bgGradient || 'linear-gradient(to right, var(--background) 0%, var(--background) 80%, transparent 100%)',
+        } as React.CSSProperties}
       />
 
       {/* Logo/Brand */}
@@ -52,7 +84,7 @@ export default function SidebarNav({ activeIsland, onIslandClick, totalIslands =
         >
           Riko Arik
         </motion.h2>
-        <p className="text-[10px] text-[#8DC9F4]/60 tracking-[0.2em] uppercase mt-1">
+        <p className="text-[10px] tracking-[0.2em] uppercase mt-1" style={{ color: 'var(--accent)' }}>
           Mobile Developer
         </p>
       </div>
@@ -76,14 +108,16 @@ export default function SidebarNav({ activeIsland, onIslandClick, totalIslands =
                 whileHover={{ x: 4 }}
                 whileTap={{ scale: 0.98 }}
                 style={{
-                  background: isActive ? 'rgba(141, 201, 244, 0.1)' : 'transparent',
-                }}
+                  background: isActive ? 'var(--accent)' : 'transparent',
+                  opacity: isActive ? 0.1 : 1,
+                } as React.CSSProperties}
               >
                 {/* Number */}
                 <span 
                   className="text-[9px] font-mono transition-colors duration-300 w-6"
                   style={{
-                    color: isActive ? '#8DC9F4' : isPast ? 'rgba(141, 201, 244, 0.5)' : 'rgba(255, 255, 255, 0.2)',
+                    color: isActive ? 'var(--accent)' : isPast ? 'var(--accent)' : 'rgba(255, 255, 255, 0.2)',
+                    opacity: isPast && !isActive ? 0.5 : 1,
                   }}
                 >
                   {chapter.number}
@@ -104,7 +138,8 @@ export default function SidebarNav({ activeIsland, onIslandClick, totalIslands =
                 {isActive && (
                   <motion.div
                     layoutId="activeIndicator"
-                    className="w-1 h-1 rounded-full bg-[#8DC9F4]"
+                    className="w-1 h-1 rounded-full"
+                    style={{ backgroundColor: 'var(--accent)' }}
                     transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                   />
                 )}
@@ -117,10 +152,16 @@ export default function SidebarNav({ activeIsland, onIslandClick, totalIslands =
       {/* Bottom links */}
       <div className="relative z-10 p-4 border-t border-white/5">
         <div className="flex flex-col gap-2 text-[9px] text-white/30 tracking-wider uppercase">
-          <a href="https://github.com/rikoarik" target="_blank" rel="noopener noreferrer" className="hover:text-[#8DC9F4] transition-colors">
+          <a href="https://github.com/rikoarik" target="_blank" rel="noopener noreferrer" className="transition-colors hover:opacity-100" style={{ color: 'rgba(255, 255, 255, 0.3)' }} onMouseEnter={(e) => {
+            const root = getComputedStyle(document.documentElement);
+            e.currentTarget.style.color = root.getPropertyValue('--accent').trim();
+          }} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.3)'}>
             GitHub
           </a>
-          <a href="https://linkedin.com/in/rikoarik" target="_blank" rel="noopener noreferrer" className="hover:text-[#8DC9F4] transition-colors">
+          <a href="https://linkedin.com/in/rikoarik" target="_blank" rel="noopener noreferrer" className="transition-colors hover:opacity-100" style={{ color: 'rgba(255, 255, 255, 0.3)' }} onMouseEnter={(e) => {
+            const root = getComputedStyle(document.documentElement);
+            e.currentTarget.style.color = root.getPropertyValue('--accent').trim();
+          }} onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.3)'}>
             LinkedIn
           </a>
         </div>

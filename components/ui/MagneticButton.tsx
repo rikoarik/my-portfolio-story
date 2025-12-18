@@ -41,23 +41,44 @@ export default function MagneticButton({
     y.set(0);
   };
 
-  const variants = {
-    primary: 'bg-[#8DC9F4] text-[#070F36] font-medium hover:bg-[#a8d6f7]',
-    secondary: 'border border-white/10 bg-white/5 text-white/70 hover:border-[#8DC9F4]/30 hover:text-white/90',
-    ghost: 'text-white/60 hover:text-[#8DC9F4]',
+  const getVariantStyles = (variant: 'primary' | 'secondary' | 'ghost') => {
+    switch (variant) {
+      case 'primary':
+        return {
+          className: 'text-[var(--background)] font-medium hover:opacity-90',
+          style: { backgroundColor: 'var(--accent)' }
+        };
+      case 'secondary':
+        return {
+          className: 'bg-transparent hover:opacity-80',
+          style: { 
+            borderColor: 'var(--accent)',
+            color: 'var(--accent)',
+            borderWidth: '1px',
+            borderStyle: 'solid'
+          }
+        };
+      case 'ghost':
+        return {
+          className: 'hover:opacity-80',
+          style: { color: 'var(--foreground)' }
+        };
+    }
   };
+
+  const variantStyles = getVariantStyles(variant);
 
   return (
     <motion.button
       ref={ref}
-      style={{ x: xSpring, y: ySpring }}
+      style={{ ...variantStyles.style, x: xSpring, y: ySpring }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={onClick}
       whileTap={{ scale: 0.97 }}
       className={`
         px-6 py-3 rounded-lg text-sm transition-all duration-300
-        ${variants[variant]}
+        ${variantStyles.className}
         ${className}
       `}
     >

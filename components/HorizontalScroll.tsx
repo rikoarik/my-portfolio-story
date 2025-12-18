@@ -2,9 +2,10 @@
 
 import { ReactNode } from 'react';
 import { useHorizontalScroll } from '@/hooks/useHorizontalScroll';
-import SidebarNav from './SidebarNav';
+import TopNav from './ui/TopNav';
 import MobileNav from './MobileNav';
-import SpaceBackground from './decorations/SpaceBackground';
+import TimelineNav from './ui/TimelineNav';
+import LiquidEtherBackground from './decorations/LiquidEtherBackground';
 
 interface HorizontalScrollProps {
   children: ReactNode;
@@ -16,7 +17,7 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
   if (isMobile) {
     return (
       <div className="w-full min-h-screen overflow-y-auto">
-        <SpaceBackground scrollProgress={0} />
+        <LiquidEtherBackground />
         <MobileNav
           activeIsland={activeIsland}
           onIslandClick={scrollToIsland}
@@ -32,23 +33,41 @@ export default function HorizontalScroll({ children }: HorizontalScrollProps) {
   return (
     <div
       ref={containerRef}
-      className={`w-screen h-screen overflow-x-auto bg-[#070F36] ${isDragging ? 'cursor-grabbing' : 'cursor-default'}`}
+      className={`w-screen h-screen overflow-x-auto ${isDragging ? 'cursor-grabbing' : 'cursor-default'}`}
       style={{
         scrollbarWidth: 'none',
         msOverflowStyle: 'none',
-        background: '#070F36',
+        background: 'var(--background)',
       }}
     >
-      <SpaceBackground scrollProgress={scrollProgress} />
+      <LiquidEtherBackground />
 
-      <SidebarNav
+      <TopNav
+        activeIsland={activeIsland}
+        onIslandClick={scrollToIsland}
+      />
+
+      <TimelineNav
         activeIsland={activeIsland}
         onIslandClick={scrollToIsland}
         totalIslands={totalIslands}
+        containerRef={containerRef}
+        scrollProgress={scrollProgress}
       />
 
-      <div className="flex h-full w-max relative z-10">
-        {children}
+      <div className="flex h-full w-max relative z-10 gap-0">
+        {/* Duplicated content at start for backward infinite scroll */}
+        <div className="flex h-full gap-0">
+          {children}
+        </div>
+        {/* Original content */}
+        <div className="flex h-full gap-0">
+          {children}
+        </div>
+        {/* Duplicated content at end for forward infinite scroll */}
+        <div className="flex h-full gap-0">
+          {children}
+        </div>
       </div>
     </div>
   );

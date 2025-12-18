@@ -1,0 +1,158 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
+interface TimelineNavProps {
+  activeIsland: number;
+  onIslandClick: (index: number) => void;
+  totalIslands?: number;
+}
+
+const CHAPTERS = [
+  { id: 'intro', label: 'Awal Ketertarikan', number: '001' },
+  { id: 'learning', label: 'Fase Eksperimen', number: '002' },
+  { id: 'freelance', label: 'Freelance', number: '003' },
+  { id: 'production', label: 'Produksi Nyata', number: '004' },
+  { id: 'projects', label: 'Project & Dampak', number: '005' },
+  { id: 'scaling', label: 'Skala & Kompleksitas', number: '006' },
+  { id: 'architecture', label: 'Arsitektur', number: '007' },
+  { id: 'reliability', label: 'Stabilitas', number: '008' },
+  { id: 'working', label: 'Cara Kerja', number: '009' },
+  { id: 'future', label: 'Ke Depan', number: '010' },
+];
+
+export default function TimelineNav({ activeIsland, onIslandClick, totalIslands = 10 }: TimelineNavProps) {
+  const chapters = CHAPTERS.slice(0, totalIslands);
+  
+  // Calculate position for active indicator (synchronized with scroll)
+  // Position based on active island index - center the indicator on the active item
+  const itemWidth = 100 / totalIslands;
+  const activePosition = activeIsland * itemWidth;
+  const indicatorWidth = itemWidth;
+
+  return (
+    <motion.nav
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.8, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed bottom-0 left-0 right-0 z-50 hidden lg:block"
+    >
+      {/* Background gradient */}
+      <div 
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'linear-gradient(to top, rgba(7, 15, 54, 0.98) 0%, rgba(7, 15, 54, 0.95) 100%)',
+        }}
+      />
+
+      {/* Timeline container */}
+      <div className="relative px-6 py-4">
+        <div className="max-w-[98vw] mx-auto">
+          {/* Horizontal timeline line - ComPsych style */}
+          <div className="relative">
+            {/* Main horizontal line */}
+            <div 
+              className="absolute top-0 left-0 right-0 h-[1px] bg-white/10"
+            />
+            
+            {/* Active indicator bar - synchronized with scroll position (like ComPsych) */}
+            <motion.div 
+              className="absolute top-0 h-[3px] bg-[#6BA8D4]"
+              initial={{ width: 0, left: 0 }}
+              animate={{ 
+                width: `${indicatorWidth}%`,
+                left: `${activePosition}%`,
+              }}
+              transition={{ duration: 0.4, ease: [0.4, 0, 0.2, 1] }}
+            />
+
+            {/* Timeline items - ComPsych style with vertical lines */}
+            <div className="relative flex items-start justify-between pt-6">
+              {chapters.map((chapter, index) => {
+                const isActive = activeIsland === index;
+                const isPast = index < activeIsland;
+
+                return (
+                  <motion.button
+                    key={chapter.id}
+                    onClick={() => onIslandClick(index)}
+                    type="button"
+                    className="flex flex-col items-center gap-0 group relative flex-1"
+                    whileHover={{ y: -2 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    {/* Vertical line from timeline to label - ComPsych style */}
+                    <div className="relative flex flex-col items-center w-full">
+                      {/* Vertical line connector */}
+                      <div 
+                        className={`
+                          absolute top-0 w-px transition-all duration-300
+                          ${isActive 
+                            ? 'h-6 bg-[#6BA8D4]' 
+                            : isPast
+                              ? 'h-5 bg-[#6BA8D4]/20' 
+                              : 'h-4 bg-white/10'
+                          }
+                        `}
+                        style={{ left: '50%', transform: 'translateX(-50%)' }}
+                      />
+                      
+                      {/* Dot on timeline */}
+                      <motion.div
+                        className={`
+                          w-1.5 h-1.5 rounded-full transition-all duration-300 relative z-10
+                          ${isActive 
+                            ? 'bg-[#6BA8D4] scale-150' 
+                            : isPast 
+                              ? 'bg-[#6BA8D4]/40' 
+                              : 'bg-white/20'
+                          }
+                        `}
+                        style={{ marginTop: '4px' }}
+                        whileHover={{ scale: 1.5 }}
+                      />
+                    </div>
+
+                    {/* Label below timeline */}
+                    <div className="flex flex-col items-center gap-0.5 mt-3">
+                      {/* Number */}
+                      <motion.span
+                        className={`
+                          text-[9px] font-mono transition-colors duration-300
+                          ${isActive 
+                            ? 'text-[#6BA8D4]' 
+                            : isPast 
+                              ? 'text-[#6BA8D4]/50' 
+                              : 'text-white/25'
+                          }
+                        `}
+                      >
+                        {chapter.number}
+                      </motion.span>
+
+                      {/* Label */}
+                      <motion.span
+                        className={`
+                          text-[10px] font-medium transition-colors duration-300 whitespace-nowrap text-center leading-tight
+                          ${isActive 
+                            ? 'text-white/90' 
+                            : isPast 
+                              ? 'text-white/50' 
+                              : 'text-white/35'
+                          }
+                        `}
+                      >
+                        {chapter.label}
+                      </motion.span>
+                    </div>
+                  </motion.button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </motion.nav>
+  );
+}
+

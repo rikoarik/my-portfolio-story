@@ -33,15 +33,15 @@ export default function SpaceBackground({ scrollProgress = 0 }: SpaceBackgroundP
   }, [mouseX, mouseY]);
 
   return (
-    <div className="fixed inset-0 -z-20 overflow-hidden bg-[#070F36]">
+    <div className="fixed inset-0 -z-20 overflow-hidden" style={{ backgroundColor: 'var(--background)' }}>
       {/* Base gradient */}
       <div
         className="absolute inset-0"
         style={{
           background: `
-            radial-gradient(ellipse at 20% 20%, rgba(141, 201, 244, 0.05) 0%, transparent 50%),
-            radial-gradient(ellipse at 80% 80%, rgba(255, 245, 140, 0.03) 0%, transparent 45%),
-            linear-gradient(180deg, #070F36 0%, #050a24 100%)
+            radial-gradient(ellipse at 20% 20%, rgba(31, 125, 83, 0.04) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 80%, rgba(37, 95, 56, 0.02) 0%, transparent 45%),
+            linear-gradient(180deg, var(--background) 0%, transparent 100%)
           `
         }}
       />
@@ -57,7 +57,7 @@ export default function SpaceBackground({ scrollProgress = 0 }: SpaceBackgroundP
             y: glowY,
             marginLeft: '-400px',
             marginTop: '-400px',
-            background: 'radial-gradient(circle, rgba(141,201,244,0.03) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(31,125,83,0.02) 0%, transparent 70%)',
             filter: 'blur(80px)',
           }}
         />
@@ -67,7 +67,7 @@ export default function SpaceBackground({ scrollProgress = 0 }: SpaceBackgroundP
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse at center, transparent 30%, rgba(7,15,54,0.6) 100%)',
+          background: 'radial-gradient(ellipse at center, transparent 30%, rgba(24,35,15,0.6) 100%)',
         }}
       />
 
